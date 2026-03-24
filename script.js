@@ -43,10 +43,6 @@ const form = document.getElementById('contact-form');
 form.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    const formData = new FormData(form);
-    const data = Object.fromEntries(formData);
-
-    // Show success message
     const wrapper = form.parentElement;
     wrapper.innerHTML = `
         <div style="padding: 60px 40px; text-align: center;">
@@ -54,13 +50,39 @@ form.addEventListener('submit', (e) => {
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                 <polyline points="22 4 12 14.01 9 11.01"></polyline>
             </svg>
-            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 12px;">Thank You!</h3>
+            <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 12px;">Message Sent!</h3>
             <p style="color: #64748b; font-size: 1.05rem; line-height: 1.6;">
-                Your enquiry has been received. We'll get back to you as soon as possible.
-                <br>For urgent queries, call us at <a href="tel:07743409842" style="color: #1e40af; font-weight: 600;">07743 409842</a>.
+                Thanks for reaching out. Our team will get back to you within 2 hours during business days.
             </p>
         </div>
     `;
+});
+
+// Newsletter form handling
+const newsletterForm = document.getElementById('newsletter-form');
+
+newsletterForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const parent = newsletterForm.parentElement;
+    newsletterForm.innerHTML = `
+        <p style="color: #fff; font-size: 1.05rem; font-weight: 600; padding: 14px 0;">
+            You're in! Watch your inbox for exclusive drops.
+        </p>
+    `;
+});
+
+// Add to cart button handling
+document.querySelectorAll('.product-card .btn-sm').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const originalText = btn.textContent;
+        btn.textContent = 'Added!';
+        btn.style.background = '#16a34a';
+        setTimeout(() => {
+            btn.textContent = originalText;
+            btn.style.background = '';
+        }, 1500);
+    });
 });
 
 // Intersection Observer for fade-in animations
@@ -80,7 +102,7 @@ const observer = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 // Apply fade-in to cards
-document.querySelectorAll('.service-card, .review-card').forEach((el, i) => {
+document.querySelectorAll('.product-card, .review-card, .category-card').forEach((el, i) => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(20px)';
     el.style.transition = `opacity 0.5s ease ${i * 0.1}s, transform 0.5s ease ${i * 0.1}s`;
